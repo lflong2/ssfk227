@@ -23,8 +23,7 @@ remain to be verified from records.
 
 ## 3. Long-Term Engineering Work
 
-Research and implementation areas include MACD peak/trough structure
-and divergence, OsMA momentum contraction and expansion,
+Research and implementation areas include MACD structure,
 multi-timeframe trend confirmation and execution, candlestick
 structure, automated entry/position/exit logic, risk management, and
 backtesting with per-deal evidence. The methodology originates from
