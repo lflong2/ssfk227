@@ -43,3 +43,9 @@ No source code or strategy details are disclosed.
   from February 2025 (indicator parameters, trade library, order and
   position handling). Grok and Muse joined later. The public log
   analyzer is a direct by-product of that backtest workflow.
+- Tool sequence over the years (dates to be verified from records):
+  ChatGPT, Doubao, Grok, Gemini, DeepSeek, an MT5-platform AI,
+  Claude from 4.5, and Muse. One trading system, one EA main line,
+  carried from tool to tool through daily revision, debugging and
+  backtesting - including hard lessons on long-code context limits,
+  version management, independent review and real backtest evidence.
