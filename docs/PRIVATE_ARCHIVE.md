@@ -38,3 +38,8 @@ No source code or strategy details are disclosed.
 - The work has been reviewed over the years by several AI systems
   (GPT, Grok, Gemini, Claude) during development; the private archive
   keeps that history. The strategy itself remains private.
+- AI-assisted development history: ChatGPT was used from the early
+  stage of MQL5 EA development, with concrete compile/debug records
+  from February 2025 (indicator parameters, trade library, order and
+  position handling). Grok and Muse joined later. The public log
+  analyzer is a direct by-product of that backtest workflow.
