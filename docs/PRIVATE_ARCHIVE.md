@@ -49,3 +49,10 @@ No source code or strategy details are disclosed.
   carried from tool to tool through daily revision, debugging and
   backtesting - including hard lessons on long-code context limits,
   version management, independent review and real backtest evidence.
+- Core lesson from years of AI collaboration: an AI can understand and
+  rate a trading system without being able to implement it completely
+  and stably. The hard part is turning long-formed chart judgment into
+  exact program states without the AI simplifying definitions on its
+  own. Hence the workflow here: fixed rule baseline, modular
+  implementation, compile checks, segmented backtests, per-deal
+  evidence, regression checks.
