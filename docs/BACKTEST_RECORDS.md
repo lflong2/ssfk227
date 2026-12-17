@@ -45,8 +45,8 @@ the verification outcome is recorded here.
   19,076 / 19,573 (variant)
 - Win rate: 69.82% / 68.56% (baseline), 70.14% / 68.71% (variant)
 - Max drawdown: 2.21% / 1.80% (baseline), 2.15% / 2.92% (variant)
-- Change under test: counter-direction entries required momentum and
-  price synchrony on the higher timeframe; stop-loss, take-profit and
+- Change under test: counter-direction entry rule tightened on the
+  higher timeframe; stop-loss, take-profit and
   trailing settings unchanged.
 - Verdict: not kept — net result fell in both half-year splits, so this
   implementation was not deployed.
