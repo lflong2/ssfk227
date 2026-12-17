@@ -20,3 +20,15 @@ Largest source files (name and size only, contents private):
 - PSA_v5.3.mq5 - 110 KB
 
 No source code or strategy details are disclosed.
+
+## Scale of the private work (verified 2026-12-17)
+
+- 259 MQL5 source files currently on the development machine
+  (7.7 MB of source, largest single EA 341 KB, 17 files over 100 KB),
+  after repeated cleanups; the private GitHub EA archive holds 54 of them.
+- The main EA line alone went through versions 1.03 to 1.89 and beyond,
+  with thousands of revisions over years of daily development and
+  backtesting. Each major EA is several thousand lines.
+- Backtests are run in in/out segments with per-deal evidence
+  (win/loss counts, extremes, lot-size buckets, range/trend split),
+  which is what the public log analyzer was built to verify.
