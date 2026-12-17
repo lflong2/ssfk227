@@ -94,3 +94,33 @@ the verification outcome is recorded here.
 - Verdict: not kept — net result fell in both half-year splits
   (though less than an earlier unaligned version), so this
   implementation was not deployed.
+
+## 2026-12-18 — full-agreement counter-direction block variant, not kept
+
+- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Exit deals analysed: 20,646 / 21,095 (baseline),
+  19,806 / 20,373 (variant)
+- Win rate: 69.82% / 68.56% (baseline), 69.85% / 68.76% (variant)
+- Max drawdown: 2.21% / 1.80% (baseline), 2.83% / 2.71% (variant)
+- Average / median holding time: 11.0 / 4.7 min and 10.8 / 5.0 min
+  (variant)
+- Change under test: counter-direction entries blocked only when
+  every higher-timeframe MACD direction reading agreed against the
+  entry; stop-loss, take-profit and trailing settings unchanged.
+- Verdict: not kept — net result fell in both half-year splits, so
+  this change was not deployed.
+
+## 2026-12-18 — signal-consumption variant, not kept
+
+- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Exit deals analysed: 20,646 / 21,095 (baseline),
+  18,775 / 19,387 (variant)
+- Win rate: 69.82% / 68.56% (baseline), 69.27% / 68.02% (variant)
+- Max drawdown: 2.21% / 1.80% (baseline), 2.40% / 2.55% (variant)
+- Average / median holding time: 11.3 / 5.0 min and 11.1 / 5.7 min
+  (variant)
+- Change under test: a signal that had opened trades was retired
+  once the account returned to flat, so re-entry required a fresh
+  signal; stop-loss, take-profit and trailing settings unchanged.
+- Verdict: not kept — net result fell in both half-year splits, so
+  this change was not deployed.
