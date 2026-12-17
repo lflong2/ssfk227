@@ -1,0 +1,25 @@
+# Backtest verification records
+
+A fixed-format public record of analyzer verification runs. Each entry keeps
+the same fields: period, sample size, win rate, drawdown, holding-time
+structure, and a better/worse verdict for the single change under test.
+Strategy logic, signal definitions and parameter values stay private; only
+the verification outcome is recorded here.
+
+## 2026-12-18 — one-year log, exit-distance variant
+
+- Period: 2025-12-01 to 2026-12-13 (one year, strategy tester)
+- Exit deals analysed: 41,742 (baseline) / 41,491 (variant)
+- Win rate: 69.18% (baseline) / 69.25% (variant)
+- Max drawdown: 2.21% (baseline) / 2.03% (variant)
+- Average / median holding time: 10.8 / 4.7 min (baseline),
+  11.0 / 4.7 min (variant)
+- Holding-time structure (baseline): most exit deals close within
+  15 minutes, while the 15–60 minute bucket carries the bulk of the
+  positive result; the 3–15 minute bucket is net negative.
+- Change under test: one exit-distance parameter widened, nothing else.
+- Verdict: variant better — higher net result, slightly higher win rate,
+  lower drawdown, and the same conclusion held in both half-year splits.
+- Analyzer update from this run: holding-duration buckets
+  (<3, 3–15, 15–60, >60 minutes) with per-bucket deal counts and net,
+  plus average/median holding time.

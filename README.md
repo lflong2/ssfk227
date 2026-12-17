@@ -56,7 +56,6 @@ python3 -m pytest tests -q
 ## Roadmap
 
 - Per-position aggregation (merge partial closes)
-- Holding-duration buckets
 - CSV/JSON export
 
 ## License
@@ -67,3 +66,4 @@ MIT. See [LICENSE](LICENSE).
 
 - [Private research archive](docs/PRIVATE_ARCHIVE.md)
 - [Long-term AI-assisted development history](docs/AI_DEVELOPMENT_HISTORY.md)
+- [Backtest verification records](docs/BACKTEST_RECORDS.md)
