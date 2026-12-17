@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-18
+- Added JSON and CSV export (`--format json|csv`) so summaries can be
+  opened in spreadsheets or consumed by other tools.
 - Added holding-duration buckets (<3, 3-15, 15-60, >60 minutes) with
   per-bucket deal counts and net, plus average/median holding time.
   Verified on a one-year tester log (41,742 exit deals); see

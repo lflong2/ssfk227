@@ -19,6 +19,8 @@ Python 3.9+, standard library only. Clone and run:
 git clone https://github.com/lflong2/ssfk227.git
 cd ssfk227
 python3 mt5_log_analyzer.py path/to/tester.log
+python3 mt5_log_analyzer.py path/to/tester.log --format json
+python3 mt5_log_analyzer.py path/to/tester.log --format csv
 ```
 
 ## Log format
@@ -56,7 +58,6 @@ python3 -m pytest tests -q
 ## Roadmap
 
 - Per-position aggregation (merge partial closes)
-- CSV/JSON export
 
 ## License
 

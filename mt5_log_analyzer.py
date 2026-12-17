@@ -7,7 +7,7 @@ Reads a UTF-8/UTF-16 tester log, extracts EA deal lines of the form
 win/loss counts, averages, extremes, profit factor and an exit-reason
 breakdown. No network access, standard library only.
 """
-import argparse, collections, re, statistics, sys
+import argparse, collections, csv, io, json, re, statistics, sys
 from datetime import datetime
 
 PATTERNS = [
@@ -84,13 +84,30 @@ def summarise(deals):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("logfile", help="MT5 tester log (UTF-8 or UTF-16)")
+    ap.add_argument("--format", choices=("text", "json", "csv"), default="text",
+                    help="output format (default: text)")
     args = ap.parse_args(argv)
     deals = parse(args.logfile)
     if not deals:
         print("No deal lines found. Check the log format.", file=sys.stderr)
         return 1
-    for key, value in summarise(deals).items():
-        print(f"{key}: {value}")
+    summary = summarise(deals)
+    if args.format == "json":
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+    elif args.format == "csv":
+        buf = io.StringIO()
+        writer = csv.writer(buf)
+        writer.writerow(["metric", "value"])
+        for key, value in summary.items():
+            if isinstance(value, dict):
+                for sub, sub_value in value.items():
+                    writer.writerow([f"{key}.{sub}", sub_value])
+            else:
+                writer.writerow([key, value])
+        print(buf.getvalue(), end="")
+    else:
+        for key, value in summary.items():
+            print(f"{key}: {value}")
     return 0
 
 if __name__ == "__main__":

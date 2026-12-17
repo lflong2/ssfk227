@@ -1,6 +1,6 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
-from mt5_log_analyzer import parse, summarise
+from mt5_log_analyzer import main, parse, summarise
 
 SAMPLE = """2026.01.01 00:00:00 deal=1 position=1 entry=0 reason=3 price=100.0 volume=0.01 profit=0.00
 2026.01.01 01:00:00 deal=2 position=1 entry=1 reason=3 price=110.0 volume=0.01 profit=10.00
@@ -22,3 +22,11 @@ def test_holding_buckets(tmp_path):
     assert s["hold_avg_min"] == 60.0
     assert s["holding_buckets"][">60min"] == {"deals": 0, "net": 0}
     assert s["holding_buckets"]["15-60min"]["deals"] == 2
+
+def test_json_and_csv_export(tmp_path, capsys):
+    p = tmp_path / "log.txt"; p.write_text(SAMPLE, encoding="utf-8")
+    assert main([str(p), "--format", "json"]) == 0
+    assert '"net_profit": 5.0' in capsys.readouterr().out
+    assert main([str(p), "--format", "csv"]) == 0
+    out = capsys.readouterr().out
+    assert "metric,value" in out and "net_profit,5.0" in out
