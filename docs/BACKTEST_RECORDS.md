@@ -17,7 +17,8 @@ the verification outcome is recorded here.
 - Holding-time structure (baseline): most exit deals close within
   15 minutes, while the 15–60 minute bucket carries the bulk of the
   positive result; the 3–15 minute bucket is net negative.
-- Change under test: one exit-distance parameter widened, nothing else.
+- Change under test: take-profit distance widened; stop-loss and trailing
+  settings unchanged. Parameter values are not recorded here.
 - Verdict: variant better — higher net result, slightly higher win rate,
   lower drawdown, and the same conclusion held in both half-year splits.
 - Analyzer update from this run: holding-duration buckets
