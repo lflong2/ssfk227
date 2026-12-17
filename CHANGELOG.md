@@ -1,0 +1,11 @@
+# Changelog
+
+## 2026-12-17
+- Documented maintenance log. The analyzer is used daily to verify MT5
+  strategy-tester results from raw deal lines when no HTML report is written:
+  net profit, win/loss counts and rate, average and extreme win/loss,
+  profit factor, exit-reason breakdown, and monthly net profit.
+
+## 2026-12-14
+- Initial public release: dependency-free Python parser for UTF-8/UTF-16
+  MT5 tester logs, with tests, README, CONTRIBUTING and SECURITY notes.
