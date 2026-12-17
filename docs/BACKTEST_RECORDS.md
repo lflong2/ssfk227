@@ -63,3 +63,34 @@ the verification outcome is recorded here.
   trailing settings unchanged.
 - Verdict: not kept — net result fell in both half-year splits, so this
   implementation was not deployed.
+
+## 2026-12-18 — early-entry bypass removal variant, not kept
+
+- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Exit deals analysed: 20,646 / 21,095 (baseline),
+  18,104 / 18,620 (variant)
+- Win rate: 69.82% / 68.56% (baseline), 69.46% / 68.65% (variant)
+- Max drawdown: 2.21% / 1.80% (baseline), 3.36% / 1.96% (variant)
+- Average / median holding time: 10.8 / 4.3 min and 10.6 / 4.7 min
+  (variant)
+- Change under test: an early-entry path that could bypass the
+  higher-timeframe MACD direction gate was removed; stop-loss,
+  take-profit and trailing settings unchanged.
+- Verdict: not kept — net result fell in both half-year splits, so
+  this change was not deployed.
+
+## 2026-12-18 — direction-gate alignment variant, not kept
+
+- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Exit deals analysed: 20,646 / 21,095 (baseline),
+  19,397 / 19,896 (variant)
+- Win rate: 69.82% / 68.56% (baseline), 70.12% / 68.75% (variant)
+- Max drawdown: 2.21% / 1.80% (baseline), 1.93% / 2.35% (variant)
+- Average / median holding time: 10.9 / 4.7 min and 10.7 / 5.0 min
+  (variant)
+- Change under test: counter-direction entry rule on the higher
+  timeframe MACD gate was aligned to closed-bar values only;
+  stop-loss, take-profit and trailing settings unchanged.
+- Verdict: not kept — net result fell in both half-year splits
+  (though less than an earlier unaligned version), so this
+  implementation was not deployed.
