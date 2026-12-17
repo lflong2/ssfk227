@@ -1,0 +1,10 @@
+Synthetic example log for mt5_log_analyzer.py -- invented numbers, not a real
+account, backtest, or trading result. Safe to share and to use in tests.
+2026.01.05 09:00:00 [deal] deal=1 position=1 entry=0 reason=3 price=100.00 volume=0.01 profit=0.00
+2026.01.05 10:00:00 [deal] deal=2 position=1 entry=1 reason=5(TP) price=112.00 volume=0.01 profit=12.00
+2026.01.06 09:00:00 [deal] deal=3 position=2 entry=0 reason=3 price=100.00 volume=0.01 profit=0.00
+2026.01.06 11:00:00 [deal] deal=4 position=2 entry=1 reason=4(SL) price=94.00 volume=0.01 profit=-6.00
+2026.01.07 09:00:00 [deal] deal=5 position=3 entry=0 reason=3 price=100.00 volume=0.01 profit=0.00
+2026.01.07 12:00:00 [deal] deal=6 position=3 entry=1 reason=4(SL) price=91.00 volume=0.01 profit=-9.00
+2026.02.02 09:00:00 [deal] deal=7 position=4 entry=0 reason=3 price=100.00 volume=0.01 profit=0.00
+2026.02.02 13:00:00 [deal] deal=8 position=4 entry=1 reason=3 price=108.00 volume=0.01 profit=8.00

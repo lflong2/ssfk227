@@ -4,10 +4,10 @@
 Reads a UTF-8/UTF-16 tester log, extracts EA deal lines of the form
   [deal] deal=123 position=123 entry=1 reason=4(SL) price=... volume=... profit=...
 (Chinese field labels 仓位/价/量/盈亏 are also recognised), and prints
-win/loss counts, averages, extremes, profit factor and an exit-reason
-breakdown. No network access, standard library only.
+win/loss counts, averages, extremes, profit factor, maximum drawdown
+of cumulative closed-deal profit, and an exit-reason breakdown. No network access, standard library only.
 """
-import argparse, collections, re, statistics, sys
+import argparse, collections, json, re, statistics, sys
 
 PATTERNS = [
     re.compile(r"(?P<time>\d{4}\.\d\d\.\d\d \d\d:\d\d:\d\d).*?deal=(?P<deal>\d+)\s+"
@@ -34,6 +34,32 @@ def parse(path):
                 deals.append(m.groupdict()); break
     return deals
 
+
+def max_drawdown(exits):
+    """Largest peak-to-trough fall of cumulative closed-deal profit.
+
+    Deals are taken in log order and only closing deals (entry=1) count.
+    The curve starts at 0, so an opening run of losses is a drawdown from
+    0. This is NOT account-equity drawdown: it ignores floating profit,
+    deposits/withdrawals, swap/commission lines that are not in the deal
+    profit field, and any balance the account started with, so no
+    percentage is reported. Returns (amount, peak_time, trough_time);
+    amount is a positive number, times are None when there is no fall.
+    """
+    cumulative = peak = worst = 0.0
+    peak_time = trough_time = current_peak_time = None
+    for d in exits:
+        cumulative += float(d["profit"])
+        if cumulative > peak:
+            peak = cumulative
+            current_peak_time = d["time"]
+        fall = peak - cumulative
+        if fall > worst:
+            worst = fall
+            peak_time = current_peak_time
+            trough_time = d["time"]
+    return round(worst, 2), peak_time, trough_time
+
 def summarise(deals):
     entries = [d for d in deals if d["entry"] == "0"]
     exits = [d for d in deals if d["entry"] == "1"]
@@ -53,6 +79,10 @@ def summarise(deals):
         "profit_factor": round(sum(wins) / abs(sum(losses)), 4) if losses else None,
         "exit_reasons": dict(collections.Counter(d["reason"] for d in exits)),
     }
+    dd, dd_peak, dd_trough = max_drawdown(exits)
+    out["max_drawdown_closed_deals"] = dd
+    out["drawdown_peak_time"] = dd_peak
+    out["drawdown_trough_time"] = dd_trough
     monthly = collections.defaultdict(float)
     for d in exits:
         monthly[d["time"][:7]] += float(d["profit"])
@@ -62,13 +92,19 @@ def summarise(deals):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("logfile", help="MT5 tester log (UTF-8 or UTF-16)")
+    ap.add_argument("--json", action="store_true",
+                    help="print the summary as JSON instead of key: value lines")
     args = ap.parse_args(argv)
     deals = parse(args.logfile)
     if not deals:
         print("No deal lines found. Check the log format.", file=sys.stderr)
         return 1
-    for key, value in summarise(deals).items():
-        print(f"{key}: {value}")
+    summary = summarise(deals)
+    if args.json:
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+    else:
+        for key, value in summary.items():
+            print(f"{key}: {value}")
     return 0
 
 if __name__ == "__main__":
