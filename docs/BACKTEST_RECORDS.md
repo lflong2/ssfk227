@@ -50,3 +50,16 @@ the verification outcome is recorded here.
   trailing settings unchanged.
 - Verdict: not kept — net result fell in both half-year splits, so this
   implementation was not deployed.
+
+## 2026-12-18 — counter-entry intercept variant, not kept
+
+- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Exit deals analysed: 20,646 / 21,095 (baseline),
+  18,591 / 19,009 (variant)
+- Win rate: 69.82% / 68.56% (baseline), 69.85% / 69.03% (variant)
+- Max drawdown: 2.21% / 1.80% (baseline), 2.05% / 2.17% (variant)
+- Change under test: counter-direction entries blocked during strong
+  higher-timeframe trend conditions; stop-loss, take-profit and
+  trailing settings unchanged.
+- Verdict: not kept — net result fell in both half-year splits, so this
+  implementation was not deployed.
