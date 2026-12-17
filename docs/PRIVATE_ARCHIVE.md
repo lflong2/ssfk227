@@ -32,3 +32,9 @@ No source code or strategy details are disclosed.
 - Backtests are run in in/out segments with per-deal evidence
   (win/loss counts, extremes, lot-size buckets, range/trend split),
   which is what the public log analyzer was built to verify.
+- This is years of day-and-night research, not a weekend project:
+  file timestamps, version history and dated records in the private
+  archive span the whole development period.
+- The work has been reviewed over the years by several AI systems
+  (GPT, Grok, Gemini, Claude) during development; the private archive
+  keeps that history. The strategy itself remains private.
