@@ -24,3 +24,16 @@ the verification outcome is recorded here.
 - Analyzer update from this run: holding-duration buckets
   (<3, 3–15, 15–60, >60 minutes) with per-bucket deal counts and net,
   plus average/median holding time.
+
+## 2026-12-18 — reopen-cooldown variant, not kept
+
+- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Exit deals analysed: 20,646 / 21,095 (baseline),
+  20,211 / 20,658 (variant)
+- Win rate: 69.82% / 68.56% (baseline), 69.78% / 68.72% (variant)
+- Max drawdown: 2.21% / 1.80% (baseline), 2.36% / 1.71% (variant)
+- Change under test: same-direction reopen blocked for one chart bar
+  after a position fully closes; stop-loss, take-profit and trailing
+  settings unchanged.
+- Verdict: not kept — the two half-year splits disagreed, so the change
+  is unproven and was not deployed.
