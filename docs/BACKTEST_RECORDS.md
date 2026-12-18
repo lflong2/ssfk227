@@ -124,3 +124,31 @@ the verification outcome is recorded here.
   signal; stop-loss, take-profit and trailing settings unchanged.
 - Verdict: not kept — net result fell in both half-year splits, so
   this change was not deployed.
+
+## 2026-12-18 — counter-direction release tightening, not kept
+
+- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Exit deals analysed: 20,511 / 20,979 (baseline),
+  20,029 / 20,594 (variant)
+- Win rate: 69.80% / 68.72% (baseline), 70.02% / 68.95% (variant)
+- Max drawdown: 2.03% / 1.72% (baseline)
+- Average holding time: 10.9 / 11.1 min (baseline)
+- Change under test: counter-direction entry release tightened;
+  stop-loss, take-profit and trailing settings unchanged.
+  Parameter values are not recorded here.
+- Verdict: not kept — net result fell in both half-year splits, so
+  this change was not deployed.
+
+## 2026-12-18 — stricter counter-direction release, not kept
+
+- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Exit deals analysed: 20,511 / 20,979 (baseline),
+  19,803 / 20,097 (variant)
+- Win rate: 69.80% / 68.72% (baseline), 69.69% / 68.62% (variant)
+- Max drawdown: 2.03% / 1.72% (baseline)
+- Average holding time: 10.9 / 11.1 min (baseline)
+- Change under test: a second, stricter counter-direction entry
+  release; stop-loss, take-profit and trailing settings unchanged.
+  Parameter values are not recorded here.
+- Verdict: not kept — net result fell in both half-year splits, so
+  this change was not deployed.
