@@ -152,3 +152,16 @@ the verification outcome is recorded here.
   Parameter values are not recorded here.
 - Verdict: not kept — net result fell in both half-year splits, so
   this change was not deployed.
+
+## 2026-12-19 — exit-distance fine comparison, current setting kept
+
+- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Exit deals analysed: about 20.5k / 21.0k per setting
+- Win rate: about 69.8% / 68.7% across settings
+- Max drawdown: about 2.0% / 1.7% across settings
+- Change under test: neighbouring take-profit distance settings compared
+  under identical conditions; parameter values are not recorded here.
+- Verdict: no neighbouring setting was better in both half-year splits,
+  so the current setting stays. A display-only scoring correction
+  (end-of-move decay and form counting, log aligned with panel) was
+  verified to leave backtest results unchanged.
