@@ -142,3 +142,23 @@ the verification outcome is recorded here.
   made both splits worse (combined 22,807.57).
 - Verdict: improved in both half-year splits; candidate kept for
   further validation before any live deployment.
+
+## 2026-12-19 — exit-distance and timeframe-space variants (batch 2)
+
+- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Reference combined net result: 41,011.40 (candidate from batch 1)
+- Exit-distance widening, three steps: combined 41,586.61 /
+  41,737.42 / 41,830.14 — improved at each step, further steps pending
+- Stop-distance widening, two steps: combined 39,728.14 /
+  39,552.73 — worse, not kept
+- Tightening-interval widening: combined 40,994.97 — no material
+  change, not kept
+- Alternative timeframe with volatility-space conversion:
+  combined 23,113.23 vs 20,486.71 without conversion;
+  with the batch-1 candidate applied, combined 36,979.80 on
+  34,901 exit deals (vs 42,220 on the original timeframe)
+- Two allocation variants retested with corrected settings:
+  combined 17,171.71 (worse, not kept) and 24,072.09
+  (no material change, not kept)
+- Verdict: only exit-distance widening kept for further testing;
+  nothing deployed live.
