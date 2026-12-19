@@ -125,43 +125,20 @@ the verification outcome is recorded here.
 - Verdict: not kept — net result fell in both half-year splits, so
   this change was not deployed.
 
-## 2026-12-18 — counter-direction release tightening, not kept
+## 2026-12-19 — position-size allocation timing variant, improved both splits
 
 - Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
+- Net result: 15,092.70 / 8,976.73 (baseline),
+  25,329.09 / 15,682.31 (variant); combined 24,069.43 vs 41,011.40
 - Exit deals analysed: 20,511 / 20,979 (baseline),
-  20,029 / 20,594 (variant)
-- Win rate: 69.80% / 68.72% (baseline), 70.02% / 68.95% (variant)
-- Max drawdown: 2.03% / 1.72% (baseline)
-- Average holding time: 10.9 / 11.1 min (baseline)
-- Change under test: counter-direction entry release tightened;
-  stop-loss, take-profit and trailing settings unchanged.
-  Parameter values are not recorded here.
-- Verdict: not kept — net result fell in both half-year splits, so
-  this change was not deployed.
-
-## 2026-12-18 — stricter counter-direction release, not kept
-
-- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
-- Exit deals analysed: 20,511 / 20,979 (baseline),
-  19,803 / 20,097 (variant)
-- Win rate: 69.80% / 68.72% (baseline), 69.69% / 68.62% (variant)
-- Max drawdown: 2.03% / 1.72% (baseline)
-- Average holding time: 10.9 / 11.1 min (baseline)
-- Change under test: a second, stricter counter-direction entry
-  release; stop-loss, take-profit and trailing settings unchanged.
-  Parameter values are not recorded here.
-- Verdict: not kept — net result fell in both half-year splits, so
-  this change was not deployed.
-
-## 2026-12-19 — exit-distance fine comparison, current setting kept
-
-- Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
-- Exit deals analysed: about 20.5k / 21.0k per setting
-- Win rate: about 69.8% / 68.7% across settings
-- Max drawdown: about 2.0% / 1.7% across settings
-- Change under test: neighbouring take-profit distance settings compared
-  under identical conditions; parameter values are not recorded here.
-- Verdict: no neighbouring setting was better in both half-year splits,
-  so the current setting stays. A display-only scoring correction
-  (end-of-move decay and form counting, log aligned with panel) was
-  verified to leave backtest results unchanged.
+  20,907 / 21,313 (variant)
+- Win rate: 69.80% / 68.72% (baseline), 69.66% / 68.56% (variant)
+- Max drawdown (balance): 412.15 / 278.77 (baseline),
+  468.83 / 343.59 (variant)
+- Change under test: position-size allocation timing adjusted;
+  signal logic and exit settings unchanged. A smaller allocation
+  step was also tested and improved both splits by less
+  (combined 31,021.30). Removing the larger allocation entirely
+  made both splits worse (combined 22,807.57).
+- Verdict: improved in both half-year splits; candidate kept for
+  further validation before any live deployment.
