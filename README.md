@@ -9,7 +9,9 @@ merges partial closes of the same position into one result.
 
 MT5's automatic-testing mode does not always write an HTML report, and the
 raw tester log can be hundreds of megabytes. This tool streams the log
-line by line (the raw file is never loaded whole), extracts the deal
+line by line (the raw file is never loaded whole; only matched deal
+records are kept, so memory grows with the number of deals, not with
+the raw log size), extracts the deal
 lines and recomputes the headline statistics directly from them, so results
 can be verified even when no report file exists.
 
