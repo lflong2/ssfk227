@@ -196,3 +196,15 @@ recorded above must not be read as results under the intended
 settings, and no candidate is adopted on that basis. Next step is a
 retest with an isolated settings file and verified loaded values.
 Nothing deployed live. Parameter values are not recorded here.
+## 2026-12-20 timeframe comparison summary
+
+Three chart timeframes compared under the same candidate category,
+two half-year segments, 10,000 initial deposit. Combined net
+results: 46,898.79 (shortest), 47,480.75 (middle), 36,979.80
+(longest, volatility-scaled settings). Exit deals combined:
+47,432 / 39,819 / 34,901. Win rates about 69.7% / 70.2% / 70.2%.
+The middle timeframe gave the highest combined net with materially
+fewer exit deals than the shortest; the longest gave the fewest
+deals but a lower net. The settings-file correction above applies
+to this comparison; intended-settings retest still pending, nothing
+deployed live. Parameter values are not recorded here.
