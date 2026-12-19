@@ -34,7 +34,15 @@ The parser recognises EA deal lines containing `deal=`, `position=` (or
 `profit=` (or `盈亏=`), in UTF-8, UTF-16 or GB18030 logs. `entry=0` is an opening
 deal, `entry=1` is a closing deal; partial closes count as separate exit
 deals, matching how MT5 reports deals, and are additionally merged in the
-`position_*` fields. Profit is taken as logged on each deal line;
+`position_*` fields. `positions_opened` counts distinct position IDs
+with entry deals; `entry_deals` counts the entry deals themselves, so
+several entry deals under one position ID count once as a position.
+A position counts in `positions_closed` only when its total exit
+volume reaches its total entry volume; positions with volume still
+open are counted in `positions_open_remaining`, positions closed in
+more than one exit deal or with only part of their volume exited are
+counted in `partial_close_positions`, and the `position_*` win/loss
+figures cover fully closed positions only. Profit is taken as logged on each deal line;
 commission or swap fields are not part of this log format and are not
 invented.
 
@@ -42,6 +50,7 @@ invented.
 
 ```
 positions_opened: 4249
+entry_deals: 4249
 exit_deals: 4855
 net_profit: 75.42
 wins: 1899
@@ -74,7 +83,8 @@ MIT. See [LICENSE](LICENSE).
 
 - [Private research archive](docs/PRIVATE_ARCHIVE.md)
 - [Long-term AI-assisted development history](docs/AI_DEVELOPMENT_HISTORY.md)
-- [Backtest verification records](docs/BACKTEST_RECORDS.md)
+- [Backtest records](docs/BACKTEST_RECORDS.md) — the developer's own
+  verification records, not independent third-party validation
 
 ## What `net_profit` means
 

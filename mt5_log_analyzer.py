@@ -7,7 +7,7 @@ Reads a UTF-8/UTF-16/GB18030 tester log, extracts EA deal lines of the form
 win/loss counts, averages, extremes, profit factor and an exit-reason
 breakdown. No network access, standard library only.
 """
-import argparse, collections, csv, io, json, re, statistics, sys
+import argparse, codecs, collections, csv, io, json, re, statistics, sys
 from datetime import datetime
 
 PATTERNS = [
@@ -19,28 +19,41 @@ PATTERNS = [
 ]
 
 def _detect_encoding(path):
-    """Sniff the encoding from a small prefix, without reading the log."""
+    """Sniff the encoding without reading the whole log.
+
+    BOM and UTF-16 NUL patterns are checked in the first chunk. Otherwise
+    up to the first megabyte is scanned in chunks with an incremental
+    UTF-8 decoder, so GB18030 text appearing after a long ASCII prefix
+    (beyond any single small sample) is still detected. The parse itself
+    remains streaming.
+    """
     with open(path, "rb") as fh:
         sample = fh.read(8192)
-    if sample.startswith((b"\xff\xfe", b"\xfe\xff")):
-        return "utf-16"
-    if sample.startswith(b"\xef\xbb\xbf"):
-        return "utf-8-sig"
-    # UTF-16 without a BOM: ASCII text has a NUL in every other byte.
-    if len(sample) >= 4:
-        even_nuls = sample[0::2].count(0)
-        odd_nuls = sample[1::2].count(0)
-        pairs = max(1, len(sample) // 2)
-        if odd_nuls / pairs > 0.3 and even_nuls / pairs < 0.05:
-            return "utf-16-le"
-        if even_nuls / pairs > 0.3 and odd_nuls / pairs < 0.05:
-            return "utf-16-be"
-    try:
-        # A multi-byte character may be cut at the sample boundary.
-        sample.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        if exc.reason != "unexpected end of data":
-            return "gb18030"
+        if sample.startswith((b"\xff\xfe", b"\xfe\xff")):
+            return "utf-16"
+        if sample.startswith(b"\xef\xbb\xbf"):
+            return "utf-8-sig"
+        # UTF-16 without a BOM: ASCII text has a NUL in every other byte.
+        if len(sample) >= 4:
+            even_nuls = sample[0::2].count(0)
+            odd_nuls = sample[1::2].count(0)
+            pairs = max(1, len(sample) // 2)
+            if odd_nuls / pairs > 0.3 and even_nuls / pairs < 0.05:
+                return "utf-16-le"
+            if even_nuls / pairs > 0.3 and odd_nuls / pairs < 0.05:
+                return "utf-16-be"
+        decoder = codecs.getincrementaldecoder("utf-8")()
+        scanned = 0
+        chunk = sample
+        while chunk and scanned < 1024 * 1024:
+            scanned += len(chunk)
+            try:
+                decoder.decode(chunk)
+            except UnicodeDecodeError:
+                return "gb18030"
+            chunk = fh.read(65536)
+        # A truncated multi-byte character at the scan limit is not
+        # evidence of GB18030; only a decode error above is.
     return "utf-8"
 
 def parse(path):
@@ -66,7 +79,8 @@ def summarise(deals):
     wins = [p for p in profits if p > 0]
     losses = [p for p in profits if p < 0]
     out = {
-        "positions_opened": len(entries),
+        "positions_opened": len({d["pos"] for d in entries}),
+        "entry_deals": len(entries),
         "exit_deals": len(exits),
         "net_profit": round(sum(profits), 2),
         "wins": len(wins), "losses": len(losses),
@@ -78,21 +92,36 @@ def summarise(deals):
         "profit_factor": round(sum(wins) / abs(sum(losses)), 4) if losses else None,
         "exit_reasons": dict(collections.Counter(d["reason"] for d in exits)),
     }
-    # Per-position view: partial closes of one position are merged, so a
-    # position split into several exit deals counts once here. The
+    # Per-position view, by volume: a position counts as closed only
+    # when its total exit volume reaches its total entry volume (within
+    # a small tolerance for lot rounding). Partial closes that leave a
+    # remainder are reported separately and are not counted as closed,
+    # and position win/loss covers fully closed positions only. The
     # deal-level figures above are unchanged and remain the MT5 view.
-    by_position = collections.defaultdict(float)
+    entry_volume = collections.defaultdict(float)
+    for d in entries:
+        entry_volume[d["pos"]] += float(d["vol"])
+    exit_volume = collections.defaultdict(float)
+    exit_profit = collections.defaultdict(float)
     exits_per_position = collections.Counter()
     for d in exits:
-        by_position[d["pos"]] += float(d["profit"])
+        exit_volume[d["pos"]] += float(d["vol"])
+        exit_profit[d["pos"]] += float(d["profit"])
         exits_per_position[d["pos"]] += 1
-    position_profits = list(by_position.values())
+    tolerance = 1e-9
+    closed_positions = [pos for pos, vol in entry_volume.items()
+                        if vol > 0 and exit_volume.get(pos, 0.0) >= vol - tolerance]
+    position_profits = [exit_profit[pos] for pos in closed_positions]
     position_wins = [p for p in position_profits if p > 0]
     position_losses = [p for p in position_profits if p < 0]
+    partial_close_positions = sum(
+        1 for pos, vol in entry_volume.items()
+        if exits_per_position.get(pos, 0) > 1
+        or tolerance < exit_volume.get(pos, 0.0) < vol - tolerance)
     out.update({
-        "positions_closed": len(position_profits),
-        "partial_close_positions":
-            sum(1 for n in exits_per_position.values() if n > 1),
+        "positions_closed": len(closed_positions),
+        "positions_open_remaining": len(entry_volume) - len(closed_positions),
+        "partial_close_positions": partial_close_positions,
         "position_wins": len(position_wins),
         "position_losses": len(position_losses),
         "position_win_rate": round(

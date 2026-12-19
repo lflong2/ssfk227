@@ -1,10 +1,17 @@
-# Backtest verification records
+# Backtest records
 
-A fixed-format public record of analyzer verification runs. Each entry keeps
+These are the developer's own backtest verification records, kept in a
+fixed format. They are not independent third-party validation: no raw
+logs or samples are published, so the figures cannot be independently
+recomputed from this repository. Conditions are stated per entry as
+far as they are recorded here — test period segments, initial capital
+where stated, and drawdown in the unit stated for that entry
+(percentage, or account-currency balance drawdown). Each entry keeps
 the same fields: period, sample size, win rate, drawdown, holding-time
-structure, and a better/worse verdict for the single change under test.
-Strategy logic, signal definitions and parameter values stay private; only
-the verification outcome is recorded here.
+structure where recorded, and a better/worse verdict for the single
+change category under test. Strategy logic, signal definitions and
+parameter values stay private; only the change category and the
+verification outcome are recorded here.
 
 ## 2026-12-18 — one-year log, exit-distance variant
 
@@ -17,7 +24,7 @@ the verification outcome is recorded here.
 - Holding-time structure (baseline): most exit deals close within
   15 minutes, while the 15–60 minute bucket carries the bulk of the
   positive result; the 3–15 minute bucket is net negative.
-- Change under test: take-profit distance widened; stop-loss and trailing
+- Change under test: exit-distance category widened; other
   settings unchanged. Parameter values are not recorded here.
 - Verdict: variant better — higher net result, slightly higher win rate,
   lower drawdown, and the same conclusion held in both half-year splits.
@@ -25,46 +32,43 @@ the verification outcome is recorded here.
   (<3, 3–15, 15–60, >60 minutes) with per-bucket deal counts and net,
   plus average/median holding time.
 
-## 2026-12-18 — reopen-cooldown variant, not kept
+## 2026-12-18 — re-entry timing variant, not kept
 
 - Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
 - Exit deals analysed: 20,646 / 21,095 (baseline),
   20,211 / 20,658 (variant)
 - Win rate: 69.82% / 68.56% (baseline), 69.78% / 68.72% (variant)
 - Max drawdown: 2.21% / 1.80% (baseline), 2.36% / 1.71% (variant)
-- Change under test: same-direction reopen blocked for one chart bar
-  after a position fully closes; stop-loss, take-profit and trailing
+- Change under test: re-entry timing category adjusted; other
   settings unchanged.
 - Verdict: not kept — the two half-year splits disagreed, so the change
   is unproven and was not deployed.
 
-## 2026-12-18 — direction-gate variant, not kept
+## 2026-12-18 — entry-filter variant, not kept
 
 - Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
 - Exit deals analysed: 20,646 / 21,095 (baseline),
   19,076 / 19,573 (variant)
 - Win rate: 69.82% / 68.56% (baseline), 70.14% / 68.71% (variant)
 - Max drawdown: 2.21% / 1.80% (baseline), 2.15% / 2.92% (variant)
-- Change under test: counter-direction entry rule tightened on the
-  higher timeframe; stop-loss, take-profit and
-  trailing settings unchanged.
+- Change under test: entry-filter category tightened; other
+  settings unchanged.
 - Verdict: not kept — net result fell in both half-year splits, so this
   implementation was not deployed.
 
-## 2026-12-18 — counter-entry intercept variant, not kept
+## 2026-12-18 — entry-filter variant (second form), not kept
 
 - Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
 - Exit deals analysed: 20,646 / 21,095 (baseline),
   18,591 / 19,009 (variant)
 - Win rate: 69.82% / 68.56% (baseline), 69.85% / 69.03% (variant)
 - Max drawdown: 2.21% / 1.80% (baseline), 2.05% / 2.17% (variant)
-- Change under test: counter-direction entries blocked during strong
-  higher-timeframe trend conditions; stop-loss, take-profit and
-  trailing settings unchanged.
+- Change under test: entry-filter category adjusted under one
+  market-condition class; other settings unchanged.
 - Verdict: not kept — net result fell in both half-year splits, so this
   implementation was not deployed.
 
-## 2026-12-18 — early-entry bypass removal variant, not kept
+## 2026-12-18 — entry-path variant, not kept
 
 - Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
 - Exit deals analysed: 20,646 / 21,095 (baseline),
@@ -73,13 +77,12 @@ the verification outcome is recorded here.
 - Max drawdown: 2.21% / 1.80% (baseline), 3.36% / 1.96% (variant)
 - Average / median holding time: 10.8 / 4.3 min and 10.6 / 4.7 min
   (variant)
-- Change under test: an early-entry path that could bypass the
-  higher-timeframe MACD direction gate was removed; stop-loss,
-  take-profit and trailing settings unchanged.
+- Change under test: one entry-path category removed; other
+  settings unchanged.
 - Verdict: not kept — net result fell in both half-year splits, so
   this change was not deployed.
 
-## 2026-12-18 — direction-gate alignment variant, not kept
+## 2026-12-18 — entry-filter alignment variant, not kept
 
 - Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
 - Exit deals analysed: 20,646 / 21,095 (baseline),
@@ -88,14 +91,13 @@ the verification outcome is recorded here.
 - Max drawdown: 2.21% / 1.80% (baseline), 1.93% / 2.35% (variant)
 - Average / median holding time: 10.9 / 4.7 min and 10.7 / 5.0 min
   (variant)
-- Change under test: counter-direction entry rule on the higher
-  timeframe MACD gate was aligned to closed-bar values only;
-  stop-loss, take-profit and trailing settings unchanged.
+- Change under test: entry-filter category aligned to closed-bar
+  values only; other settings unchanged.
 - Verdict: not kept — net result fell in both half-year splits
   (though less than an earlier unaligned version), so this
   implementation was not deployed.
 
-## 2026-12-18 — full-agreement counter-direction block variant, not kept
+## 2026-12-18 — entry-filter agreement variant, not kept
 
 - Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
 - Exit deals analysed: 20,646 / 21,095 (baseline),
@@ -104,13 +106,12 @@ the verification outcome is recorded here.
 - Max drawdown: 2.21% / 1.80% (baseline), 2.83% / 2.71% (variant)
 - Average / median holding time: 11.0 / 4.7 min and 10.8 / 5.0 min
   (variant)
-- Change under test: counter-direction entries blocked only when
-  every higher-timeframe MACD direction reading agreed against the
-  entry; stop-loss, take-profit and trailing settings unchanged.
+- Change under test: entry-filter category applied only on full
+  agreement of the readings involved; other settings unchanged.
 - Verdict: not kept — net result fell in both half-year splits, so
   this change was not deployed.
 
-## 2026-12-18 — signal-consumption variant, not kept
+## 2026-12-18 — re-entry condition variant, not kept
 
 - Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
 - Exit deals analysed: 20,646 / 21,095 (baseline),
@@ -119,13 +120,12 @@ the verification outcome is recorded here.
 - Max drawdown: 2.21% / 1.80% (baseline), 2.40% / 2.55% (variant)
 - Average / median holding time: 11.3 / 5.0 min and 11.1 / 5.7 min
   (variant)
-- Change under test: a signal that had opened trades was retired
-  once the account returned to flat, so re-entry required a fresh
-  signal; stop-loss, take-profit and trailing settings unchanged.
+- Change under test: re-entry condition category adjusted; other
+  settings unchanged.
 - Verdict: not kept — net result fell in both half-year splits, so
   this change was not deployed.
 
-## 2026-12-19 — position-size allocation timing variant, improved both splits
+## 2026-12-19 — position-sizing variant, improved both splits
 
 - Periods: 2025-12-01 to 2026-06-01 and 2026-06-01 to 2026-12-13
 - Net result: 15,092.70 / 8,976.73 (baseline),
@@ -135,11 +135,11 @@ the verification outcome is recorded here.
 - Win rate: 69.80% / 68.72% (baseline), 69.66% / 68.56% (variant)
 - Max drawdown (balance): 412.15 / 278.77 (baseline),
   468.83 / 343.59 (variant)
-- Change under test: position-size allocation timing adjusted;
-  signal logic and exit settings unchanged. A smaller allocation
-  step was also tested and improved both splits by less
-  (combined 31,021.30). Removing the larger allocation entirely
-  made both splits worse (combined 22,807.57).
+- Change under test: position-sizing category adjusted; other
+  settings unchanged. A smaller step in the same category was also
+  tested and improved both splits by less (combined 31,021.30).
+  Removing the larger step entirely made both splits worse
+  (combined 22,807.57).
 - Verdict: improved in both half-year splits; candidate kept for
   further validation before any live deployment.
 
