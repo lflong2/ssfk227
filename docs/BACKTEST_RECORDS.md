@@ -186,3 +186,13 @@ the exit distance has plateaued and finer steps add nothing material.
 Exit deals about 47,436 combined, win rate 70.36% / 69.12%, maximum
 balance drawdown 443.81 / 235.78 account-currency units. Candidate
 not deployed live.
+## 2026-12-19 correction (batch 3/4 and timeframe comparison)
+
+A settings file was overwritten by an earlier variant during the day,
+so batch 3, batch 4 and the later timeframe comparison ran under
+unintended exit settings rather than the intended ones. Comparisons
+within each batch remain like-for-like, but the combined totals
+recorded above must not be read as results under the intended
+settings, and no candidate is adopted on that basis. Next step is a
+retest with an isolated settings file and verified loaded values.
+Nothing deployed live. Parameter values are not recorded here.
