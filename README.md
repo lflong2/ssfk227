@@ -4,10 +4,12 @@ A small, dependency-free Python tool that parses MetaTrader 5 strategy-tester
 logs and summarises Expert Advisor trade results: positions opened, exit
 deals, net profit, win/loss counts and rate, average and extreme win/loss,
 profit factor, an exit-reason breakdown (EA close / stop-loss / take-profit),
-and monthly net profit.
+monthly net profit, holding-duration buckets, and a per-position view that
+merges partial closes of the same position into one result.
 
 MT5's automatic-testing mode does not always write an HTML report, and the
-raw tester log can be hundreds of megabytes. This tool extracts the deal
+raw tester log can be hundreds of megabytes. This tool streams the log
+line by line (the raw file is never loaded whole), extracts the deal
 lines and recomputes the headline statistics directly from them, so results
 can be verified even when no report file exists.
 
@@ -29,7 +31,10 @@ The parser recognises EA deal lines containing `deal=`, `position=` (or
 `仓位=`), `entry=`, `reason=`, `price=` (or `价=`), `volume=` (or `量=`) and
 `profit=` (or `盈亏=`), in UTF-8 or UTF-16 logs. `entry=0` is an opening
 deal, `entry=1` is a closing deal; partial closes count as separate exit
-deals, matching how MT5 reports deals.
+deals, matching how MT5 reports deals, and are additionally merged in the
+`position_*` fields. Profit is taken as logged on each deal line;
+commission or swap fields are not part of this log format and are not
+invented.
 
 ## Example output
 
@@ -57,7 +62,7 @@ python3 -m pytest tests -q
 
 ## Roadmap
 
-- Per-position aggregation (merge partial closes)
+- Optional commission/swap fields, when a log format carries them
 
 ## License
 
@@ -68,3 +73,11 @@ MIT. See [LICENSE](LICENSE).
 - [Private research archive](docs/PRIVATE_ARCHIVE.md)
 - [Long-term AI-assisted development history](docs/AI_DEVELOPMENT_HISTORY.md)
 - [Backtest verification records](docs/BACKTEST_RECORDS.md)
+
+## What `net_profit` means
+
+`net_profit` is the sum of the `profit` field on exit deals in the log.
+It does not separately add commission, swap or other fees: if the EA's
+deal lines do not fold those into `profit`, they are not in this number.
+Compare it with the tester's final balance minus initial deposit to see
+the fee/swap gap for a run.
