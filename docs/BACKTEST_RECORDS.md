@@ -175,3 +175,14 @@ maximum balance drawdown 443.81 / 235.78 account-currency units on a 10,000 init
 Larger values changed nothing, so the plateau value is the candidate.
 A parallel run on a longer timeframe with the same widening got worse
 (34,565.12 vs 36,979.80) and is not adopted. Candidate not deployed live.
+
+## 2026-12-19 batch 4 (exit-distance fine scan)
+
+Same periods and order as batch 3. Four finer steps around the
+batch-3 plateau were tested one at a time. Combined net results:
+46,902.71 / 46,899.21 / 46,898.42 / 46,898.42, against the batch-3
+plateau reference of 46,898.79. Differences are within a few units;
+the exit distance has plateaued and finer steps add nothing material.
+Exit deals about 47,436 combined, win rate 70.36% / 69.12%, maximum
+balance drawdown 443.81 / 235.78 account-currency units. Candidate
+not deployed live.
