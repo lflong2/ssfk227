@@ -162,3 +162,14 @@ the verification outcome is recorded here.
   (no material change, not kept)
 - Verdict: only exit-distance widening kept for further testing;
   nothing deployed live.
+
+## 2026-12-19 batch 3 (exit-management distance sweep)
+
+Same two periods and conditions as the 2026-12-19 entries above. One
+exit-management distance parameter was swept in steps; results improved
+monotonically and then plateaued: two-period net profit rose from
+41,011.40 to 46,898.79 at the plateau, with maximum balance drawdown
+235.78 / 443.81 (down from 343.59 / 468.83) and win rate 69.12% / 70.35%.
+Larger values changed nothing, so the plateau value is the candidate.
+A parallel run on a longer timeframe with the same widening got worse
+(34,565.12 vs 36,979.80) and is not adopted. Candidate not deployed live.
