@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Parse MetaTrader 5 strategy-tester deal logs and summarise trade results.
 
-Reads a UTF-8/UTF-16 tester log, extracts EA deal lines of the form
+Reads a UTF-8/UTF-16/GB18030 tester log, extracts EA deal lines of the form
   [deal] deal=123 position=123 entry=1 reason=4(SL) price=... volume=... profit=...
 (Chinese field labels 仓位/价/量/盈亏 are also recognised), and prints
 win/loss counts, averages, extremes, profit factor and an exit-reason
@@ -136,7 +136,7 @@ def summarise(deals):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("logfile", help="MT5 tester log (UTF-8 or UTF-16)")
+    ap.add_argument("logfile", help="MT5 tester log (UTF-8, UTF-16 or GB18030)")
     ap.add_argument("--format", choices=("text", "json", "csv"), default="text",
                     help="output format (default: text)")
     args = ap.parse_args(argv)

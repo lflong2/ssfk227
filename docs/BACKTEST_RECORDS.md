@@ -170,7 +170,7 @@ Periods, in the same order as the entries above: 2025-12-01 to
 batch-1 candidate (combined 41,011.40). One exit-management distance
 parameter was swept in steps; results improved monotonically and then
 plateaued: combined net profit 46,898.79 (28,956.95 / 17,941.84),
-maximum balance drawdown 443.81 / 235.78 (batch-1 candidate:
+maximum balance drawdown 443.81 / 235.78 account-currency units on a 10,000 initial deposit (batch-1 candidate:
 468.83 / 343.59, same period order), win rate 70.35% / 69.12%.
 Larger values changed nothing, so the plateau value is the candidate.
 A parallel run on a longer timeframe with the same widening got worse

@@ -29,7 +29,7 @@ python3 mt5_log_analyzer.py path/to/tester.log --format csv
 
 The parser recognises EA deal lines containing `deal=`, `position=` (or
 `仓位=`), `entry=`, `reason=`, `price=` (or `价=`), `volume=` (or `量=`) and
-`profit=` (or `盈亏=`), in UTF-8 or UTF-16 logs. `entry=0` is an opening
+`profit=` (or `盈亏=`), in UTF-8, UTF-16 or GB18030 logs. `entry=0` is an opening
 deal, `entry=1` is a closing deal; partial closes count as separate exit
 deals, matching how MT5 reports deals, and are additionally merged in the
 `position_*` fields. Profit is taken as logged on each deal line;
