@@ -208,3 +208,5 @@ fewer exit deals than the shortest; the longest gave the fewest
 deals but a lower net. The settings-file correction above applies
 to this comparison; intended-settings retest still pending, nothing
 deployed live. Parameter values are not recorded here.
+
+- 2026-12-20: range-filter variants (several categories) tested against current best; all worse in both segments, none kept. Detailed breakdown archived privately.
