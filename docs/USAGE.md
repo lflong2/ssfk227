@@ -8,7 +8,7 @@ log. It runs locally and makes no network requests.
 
 ```bash
 python3 mt5_log_analyzer.py path/to/tester.log
-python3 mt5_log_analyzer.py --json path/to/tester.log   # JSON output
+python3 mt5_log_analyzer.py --format json path/to/tester.log   # JSON output
 python3 mt5_log_analyzer.py examples/sample.log         # synthetic example
 ```
 
