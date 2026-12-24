@@ -93,3 +93,17 @@ It does not separately add commission, swap or other fees: if the EA's
 deal lines do not fold those into `profit`, they are not in this number.
 Compare it with the tester's final balance minus initial deposit to see
 the fee/swap gap for a run.
+
+## Paid package and guide
+
+The core analyzer above is free and open source (MIT). If you want the
+packaged release with an English manual, worked reading example, sample log
+with expected output, metric definitions and a comparison-table template, plus
+the 7-chapter MT5 EA Backtesting Guide:
+
+- Backtest Evidence Kit (guide + analyzer package), USD 159 launch price: https://lflong2.pocketsflow.com/6b2d5c044501b61a59bdb485
+- Analyzer package only, USD 129: https://lflong2.pocketsflow.com/6b2d773d4501b61a59c5c58b
+- Backtesting guide only, USD 59: https://lflong2.pocketsflow.com/6b2d7a254501b61a59c66a10
+
+No EA, no signals and no profit promise are included. Backtest results do
+not equal live profit.
